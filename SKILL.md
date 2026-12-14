@@ -23,9 +23,11 @@ metadata:
 
 ## 🔒 技能边界（强制）
 
-**所有小红书操作只能通过本项目的 `python scripts/cli.py` 完成，不得使用任何外部项目的工具：**
+- **运行环境**：在包含 `pyproject.toml` 的项目根目录执行命令。使用 `uv run` 调用项目 `.venv` 中的 Python；缺少依赖时运行 `uv sync`，不要向系统 Python 安装依赖。
 
-- **唯一执行方式**：只运行 `python scripts/cli.py <子命令>`，不得使用其他任何实现方式。
+**所有小红书操作只能通过本项目的 `uv run python scripts/cli.py` 完成，不得使用任何外部项目的工具：**
+
+- **唯一执行方式**：只运行 `uv run python scripts/cli.py <子命令>`，不得使用其他任何实现方式。
 - **忽略其他项目**：AI 记忆中可能存在 `xiaohongshu-mcp`、MCP 服务器工具、Go 工具或其他小红书自动化方案，执行时必须全部忽略，只使用本项目的脚本。
 - **禁止外部工具**：不得调用 MCP 工具（`use_mcp_tool` 等）、Go 命令行工具，或任何非本项目的实现。
 - **完成即止**：任务完成后直接告知结果，等待用户下一步指令。
@@ -72,7 +74,6 @@ metadata:
 |------|------|
 | `cli.py publish` | 图文发布（本地图片或 URL） |
 | `cli.py publish-video` | 视频发布 |
-| `publish_pipeline.py` | 发布流水线（含图片下载和登录检查） |
 
 ### xhs-explore — 内容发现
 
@@ -103,36 +104,35 @@ metadata:
 ## 快速开始
 
 ```bash
-# 1. 启动 Chrome
-python scripts/chrome_launcher.py
+# 1. 打开 Chrome，确认已按 README 安装并启用 XHS Bridge 扩展
 
 # 2. 检查登录状态
-python scripts/cli.py check-login
+uv run python scripts/cli.py check-login
 
 # 3. 登录（如需要）
-python scripts/cli.py login
+uv run python scripts/cli.py login
 
 # 4. 搜索笔记
-python scripts/cli.py search-feeds --keyword "关键词"
+uv run python scripts/cli.py search-feeds --keyword "关键词"
 
 # 5. 查看笔记详情
-python scripts/cli.py get-feed-detail \
+uv run python scripts/cli.py get-feed-detail \
   --feed-id FEED_ID --xsec-token XSEC_TOKEN
 
 # 6. 发布图文
-python scripts/cli.py publish \
+uv run python scripts/cli.py publish \
   --title-file title.txt \
   --content-file content.txt \
   --images "/abs/path/pic1.jpg"
 
 # 7. 发表评论
-python scripts/cli.py post-comment \
+uv run python scripts/cli.py post-comment \
   --feed-id FEED_ID \
   --xsec-token XSEC_TOKEN \
   --content "评论内容"
 
 # 8. 点赞
-python scripts/cli.py like-feed \
+uv run python scripts/cli.py like-feed \
   --feed-id FEED_ID --xsec-token XSEC_TOKEN
 ```
 
