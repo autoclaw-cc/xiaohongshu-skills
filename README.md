@@ -61,6 +61,8 @@ cd xiaohongshu-skills
 uv sync
 ```
 
+`uv sync` 默认将依赖安装到项目根目录的 `.venv`，不会自动激活它。请在包含 `pyproject.toml` 的项目根目录运行下方的 `uv run` 命令，无需手动激活虚拟环境。
+
 ### 第二步：安装浏览器扩展
 
 扩展让 AI 能够在你的浏览器中以你的身份操作小红书，使用的是你真实的登录状态和账号信息。
@@ -99,48 +101,48 @@ uv sync
 
 ```bash
 # 检查登录状态
-python scripts/cli.py check-login
+uv run python scripts/cli.py check-login
 
 # 扫码登录
-python scripts/cli.py login
+uv run python scripts/cli.py login
 
 # 搜索笔记
-python scripts/cli.py search-feeds --keyword "关键词"
+uv run python scripts/cli.py search-feeds --keyword "关键词"
 
 # 带筛选条件
-python scripts/cli.py search-feeds \
+uv run python scripts/cli.py search-feeds \
   --keyword "关键词" \
   --sort-by "最多点赞" \
   --note-type "图文"
 
 # 查看笔记详情
-python scripts/cli.py get-feed-detail \
+uv run python scripts/cli.py get-feed-detail \
   --feed-id FEED_ID --xsec-token XSEC_TOKEN
 
 # 图文发布（分步：填写 → 预览 → 确认）
-python scripts/cli.py fill-publish \
+uv run python scripts/cli.py fill-publish \
   --title-file title.txt \
   --content-file content.txt \
   --images "/abs/path/pic1.jpg" "/abs/path/pic2.jpg"
-python scripts/cli.py click-publish
+uv run python scripts/cli.py click-publish
 
 # 一步发布图文
-python scripts/cli.py publish \
+uv run python scripts/cli.py publish \
   --title-file title.txt \
   --content-file content.txt \
   --images "/abs/path/pic1.jpg" \
   --tags "标签1" "标签2"
 
 # 视频发布
-python scripts/cli.py publish-video \
+uv run python scripts/cli.py publish-video \
   --title-file title.txt \
   --content-file content.txt \
   --video "/abs/path/video.mp4"
 
 # 点赞 / 收藏 / 评论
-python scripts/cli.py like-feed --feed-id FEED_ID --xsec-token XSEC_TOKEN
-python scripts/cli.py favorite-feed --feed-id FEED_ID --xsec-token XSEC_TOKEN
-python scripts/cli.py post-comment --feed-id FEED_ID --xsec-token XSEC_TOKEN --content "评论内容"
+uv run python scripts/cli.py like-feed --feed-id FEED_ID --xsec-token XSEC_TOKEN
+uv run python scripts/cli.py favorite-feed --feed-id FEED_ID --xsec-token XSEC_TOKEN
+uv run python scripts/cli.py post-comment --feed-id FEED_ID --xsec-token XSEC_TOKEN --content "评论内容"
 ```
 
 > 第一次运行时，若 Chrome 未打开，CLI 会自动启动它。
